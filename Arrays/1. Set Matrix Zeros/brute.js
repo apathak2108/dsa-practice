@@ -1,3 +1,8 @@
+// Algo-
+// 1. traverse the matrix
+// 2. if found 0, make its entire row and column elements' as -1
+// 3. again traverse and make all the -1s to 0s
+
 function setMatrixZeros(matrix) {
   const rows = matrix.length;
   const cols = matrix.length;
