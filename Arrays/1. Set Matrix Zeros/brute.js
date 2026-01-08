@@ -5,23 +5,22 @@
 
 function setMatrixZeros(matrix) {
   const rows = matrix.length;
-  const cols = matrix.length;
+  const cols = matrix[0].length;
 
   for (let i=0; i<rows; i++) {
     for (let j=0; j<cols; j++) {
-      if (matrix[i][j] === 0) {
-        // mark entire rows as -1
+      if (matrix[i][j] == 0) {
+        // mark the entire row as -1 except 0s
         for (let c=0; c<cols; c++) {
-          if (matrix[i][c] !== 0) matrix[i][c] = -1;  
+          if (matrix[i][c] !== 0) matrix[i][c] = -1;
         }
-        // mark the entire column
+        // mark the entire column as -1 except 0s
         for (let r=0; r<rows; r++) {
           if (matrix[r][j] !== 0) matrix[r][j] = -1;
         }
       }
     }
   }
-
   for (let i=0; i<rows; i++) {
     for (let j=0; j<cols; j++) {
       if (matrix[i][j] == -1) matrix[i][j] = 0;
